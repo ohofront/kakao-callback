@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <title>카카오 로그인 처리중...</title>
+  </head>
+  <body>
+    <script>
+      (function () {
+        const params = new URLSearchParams(window.location.search);
+        const code = params.get('code');
+        const error = params.get('error');
+
+        if (error) {
+          window.location.href = `motipeople://auth/login?error=${encodeURIComponent(error)}`;
+          return;
+        }
+
+        if (!code) {
+          document.body.innerText = '인가코드를 찾을 수 없습니다.';
+          return;
+        }
+
+        window.location.href = `motipeople://auth/login?code=${encodeURIComponent(code)}`;
+      })();
+    </script>
+  </body>
+</html>
